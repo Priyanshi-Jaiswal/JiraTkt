@@ -1,0 +1,65 @@
+<!-- <div class="header">
+    <div class="left">
+        <div class="hamburger mat-button" (click)="toggle()">
+            <mat-icon>menu</mat-icon>
+        </div>
+        <div class="img">
+            <img src="assets/genisis.png" alt="">
+        </div>
+    </div>    
+    <div class="user">
+        <div class="time">
+            <p>Admin</p>
+            <p>{{ loginDateTime }}</p>
+        </div>
+        <button class="profile" mat-button [matMenuTriggerFor]="menu">
+            <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu" class="customize">
+            <div (click)="logout()" mat-menu-item>
+                <mat-icon style="color: rgb(243, 243, 243);">cloud_off</mat-icon>
+                <span style="color: rgb(243, 243, 243);">logout</span>
+            </div>
+        </mat-menu>
+    </div>
+</div> -->
+
+
+
+
+<div class="header">
+    <div class="left">
+      <div class="hamburger mat-button" (click)="toggle()">
+        <mat-icon>menu</mat-icon>
+      </div>
+      <div class="img">
+        <img src="assets/genisis.png" alt="">
+      </div>
+      <h6> INTELLIGENT TICKET ANALYSIS SYSTEM </h6>
+      <!-- <div class="img">
+        <img src="assets/genisis.png" alt="">
+      </div> -->
+    </div>
+    <div class="user">
+      <div class="time">
+        <p>{{ user }}</p>
+        <p>{{ loginDateTime }}</p>
+      </div>
+      <button class="profile" mat-button [matMenuTriggerFor]="menu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <div>
+        <mat-menu #menu="matMenu" class="customize">
+          <div class="menu-item" (click)="goToSettingsPage()">
+            <mat-icon class="icons" matTooltip="Settings">settings</mat-icon>
+            <span style="color: rgb(243, 243, 243);">Settings</span>
+          </div>
+          
+          <div (click)="logout()" mat-menu-item>
+            <mat-icon style="color: rgb(243, 243, 243);">cloud_off</mat-icon>
+            <span style="color: rgb(243, 243, 243);">logout</span>
+          </div>
+        </mat-menu>
+      </div>
+    </div>
+  </div>

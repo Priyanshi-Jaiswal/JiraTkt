@@ -1,0 +1,48 @@
+.user {
+    height: 8vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.buttons {
+    display: flex; 
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.button {
+    background-color: rgb(31, 49, 71);
+    color: #f3f3f3;
+    margin: 5px 0 0 5px;
+    // width: 125px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.button:hover {
+    background-color: rgb(211, 211, 211);
+    color: #252525;
+}
+
+.ag-theme-quartz {
+    --ag-background-color: rgb(243, 243, 243);
+    --ag-header-background-color: rgb(225, 225, 225);
+    --ag-row-gover-color: rgb(225, 225, 225);
+}
+
+.table {
+    height: 74.5vh;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    width: 50vw !important;
+    height: 50vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 70vw !important;
+}

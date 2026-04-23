@@ -1,0 +1,81 @@
+.container {
+    width: 98%;
+    margin: 1%;
+    max-height: 98vh; 
+    overflow-y: auto;
+    box-sizing: border-box; 
+}
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 0.625rem; 
+    
+        label {
+            font-size: 1.375rem; 
+            text-align: right;
+            color: #555;
+            min-width: 7.5rem;
+        }
+
+        .form-select, .form-input {
+            width: clamp(10rem, 20vw, 17rem); 
+            padding: 0.5rem 0.75rem; 
+            border: 0.0625rem solid #ccc;
+            border-radius: 0.25rem; 
+            font-family: Calibri;
+            font-size: 1.25rem;
+        }
+    }
+
+    .buttons {
+        margin-left: 2.5rem; 
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.9375rem;
+    }
+
+    .action-button {
+        width: 16.1875rem; 
+        padding: 0.625rem 1.25rem;
+        background-color: rgb(31, 49, 71);
+        color: #f3f3f3;
+        margin: 0.3125rem 0 0 0.3125rem; 
+        margin-bottom: 0.9375rem; 
+        border: none;
+        border-radius: 0.625rem; 
+        cursor: pointer;
+        font-size: 1.25rem; 
+    }
+
+    .action-button:hover {
+        background-color: rgb(211, 211, 211);
+        color: #252525;
+    }
+}
+
+
+.ag-theme-quartz {
+    --ag-background-color: rgb(243, 243, 243);
+    --ag-header-background-color: rgb(225, 225, 225);
+    --ag-row-gover-color: rgb(225, 225, 225);
+}
+
+.table {
+    height: 83vh;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    width: 50vw !important;
+    height: 40vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 70vw !important;
+}

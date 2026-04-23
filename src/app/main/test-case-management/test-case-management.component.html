@@ -1,0 +1,109 @@
+<div class="testCasePage">
+    <div class="searchBar">
+        <mat-form-field appearance="fill">
+            <mat-label class="selected-option" id="project">Project</mat-label>
+            <mat-select (selectionChange)="onProjectChange($event)" [(ngModel)]="selectedProject"
+                style="font-size: small; padding-left: 0.7rem;">
+                <mat-option *ngFor="let value of projects" [value]="value._id" style="font-size: small;">{{
+                    value.title }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="search">
+            <mat-form-field appearance="fill" class="inputTest">
+                <div class="inp">
+                    <input class="input" matInput placeholder="Enter a User Story here..." [(ngModel)]="userStory"
+                        (keyup.enter)="submit()">
+                    <div class="buttons">
+                        <div class="button" *ngIf="userStory != ' ' && isDisable == false" (click)="submit()">
+                            <mat-icon>send</mat-icon>
+                        </div>
+                        <div class="button" *ngIf="userStory != ' ' && isLoading == false" (click)="reset()">
+                            <mat-icon>autorenew</mat-icon>
+                        </div>
+                    </div>
+                </div>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="test">
+        <div *ngIf="!isDoc">
+            <div class="msg">
+                <h4>Please upload the document</h4>
+            </div>
+        </div>
+        <div class="loader">
+            <app-loader *ngIf="isLoading && isDoc"></app-loader>
+        </div>
+        <mat-tab-group *ngIf="!isLoading && isDoc" [selectedIndex]="selectedTabIndex">
+            <mat-tab *ngFor="let tab of tabs; let i = index">
+                <ng-template mat-tab-label>
+                    <span class="label">{{ tab.label }}</span>
+                    <mat-icon class="close" (click)="closeTab(i, $event)" aria-label="Close tab">close</mat-icon>
+                </ng-template>
+                <div class="tab" *ngIf="testCases[i]">
+                    <div style="width: 50%;">
+                        <div class="answerBox">
+                            <h5>Test Case</h5>
+                            <pre><textarea [(ngModel)]="testCases[i]['testcase']"></textarea></pre>
+                        </div>
+                        <div class="jira">
+                            <div class="jiraUrl">
+                                <span *ngIf="isShowCaseMsg[i]">Generating JIRA ID, please wait….</span>
+                                <a *ngIf="!isShowCaseMsg[i] && testCaseIssues[i]" class="link" [href]="testCaseIssues[i]"
+                                    id="link" target="_blank">{{ testCaseKey[i] }}</a>
+                            </div>
+                            <button style="height: 5vh;" mat-raised-button (click)="jiraTestCase(testCases[i], i)"><img
+                                    src="assets/jira.png" alt=""></button>
+                        </div>
+                        <div class="panel">
+                            <button class="genButton" (click)="generateScript(testCases[i],i)"
+                                [disabled]="isDisableGenerateScript[i]" mat-raised-button>Generate
+                                Scripts</button>
+                            <mat-form-field appearance="fill" class="language">
+                                <mat-label>Languages</mat-label>
+                                <mat-select (selectionChange)="onDropDownChange($event, i)"
+                                    style="font-size: small; padding-left: 0.7rem;" [value]="selectedLanguages[i]">
+                                    <mat-option *ngFor="let value of languages" [value]="value"
+                                        style="font-size: small;">
+                                        {{ value }}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div style="width: 50%;">
+                        <div class="answerBox">
+                            <h5>Test Script</h5>
+                            <div class="loader">
+                                <app-loader *ngIf="isLoadingScript[i]"></app-loader>
+                            </div>
+                            <pre><textarea *ngIf="!isLoadingScript[i]" [(ngModel)]="testScripts[i]"></textarea></pre>
+                        </div>
+                        <div class="jira">
+                            <div class="jiraUrl">
+                                <span *ngIf="isShowScriptMsg[i]">Generating JIRA ID, please wait….</span>
+                                <a *ngIf="!isShowScriptMsg[i] && testScriptIssues[i]" class="link"
+                                    [href]="testScriptIssues[i]" id="link" target="_blank">{{ testScriptKey[i] }}</a>
+                            </div>
+                            <button style="height: 5vh;" mat-raised-button
+                                (click)="jiraTestScript(testCases[i], i)" [disabled]="testScripts[i] == ''"><img
+                                    src="assets/jira.png" alt=""></button>
+                        </div>
+                        <div class="execute">
+                            <button class="nextButton" (click)="execute(i)" [disabled]="testScripts[i] == ''"
+                                mat-raised-button>Execute</button>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="showOutput[i]">
+                </div>
+                <div *ngIf="showRca[i]">
+                </div>
+            </mat-tab>
+            <mat-tab *ngIf="tabs.length > 0">
+                <ng-template mat-tab-label>
+                    <mat-icon class="add" (click)="addNewTab()">add</mat-icon>
+                </ng-template>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

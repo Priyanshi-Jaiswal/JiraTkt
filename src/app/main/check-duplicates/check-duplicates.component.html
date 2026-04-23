@@ -1,0 +1,26 @@
+<div class="container">
+    <div class="top-controls">
+        <div class="form-group">
+            <label for="projects">Projects</label>
+            <select id="projects" class="form-select">
+                <option value="i123">i123</option>
+                <option value="cas">CAS</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="jira-id-top">Jira ID</label>
+            <input type="text" id="jira-id-top" class="form-input" [(ngModel)]="jiraId" placeholder="">
+        </div>
+        <div class="buttons">
+            <button mat-raised-button class="action-button load-button" (click)="onCheck()">Check Duplicates</button>
+        </div>
+    </div>
+
+    <div style="width: 98%; margin: 0 1%;">
+        <ag-grid-angular class="ag-theme-quartz table" [rowData]="duplicateData" [columnDefs]="colDefs"
+            [pagination]="true" [paginationPageSizeSelector]="paginationPageSizeSelector">
+        </ag-grid-angular>
+    </div>
+
+</div>

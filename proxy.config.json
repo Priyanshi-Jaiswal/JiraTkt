@@ -1,0 +1,8 @@
+{
+    "/api": {
+      "target": "http://10.1.0.8:6000",
+      "secure": false,
+      "changeOrigin": true,
+      "logLevel": "debug"
+    }
+}

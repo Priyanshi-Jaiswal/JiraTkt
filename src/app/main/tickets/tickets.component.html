@@ -1,0 +1,17 @@
+<div style="width: 98%; margin: 0 1%;">
+    <div class="user">
+       <div class="project">
+            <h3>Dashboard</h3>
+       </div>
+        <div>
+            <div class="buttons">
+                <button mat-raised-button class="button" (click)="onLoad()">Load</button>
+                <button mat-raised-button class="button" (click)="refresh()">Refresh</button>
+            </div>
+        </div>
+    </div>
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="projectData" [columnDefs]="colDefs" [pagination]="true"
+        [rowSelection]="rowSelection" [paginationPageSizeSelector]="paginationPageSizeSelector"
+        (rowSelected)="onRowSelected($event)">
+    </ag-grid-angular>
+</div>

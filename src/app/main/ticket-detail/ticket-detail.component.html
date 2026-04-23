@@ -1,0 +1,56 @@
+<div class="ticket-details-container">
+    <div class="header">
+        <h3>Jira Tickets / Jira Status</h3>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="left-panel">
+            <div class="form-group">
+                <label for="summary">Summary</label>
+                <input type="text" id="summary" class="form-input" [value]="ticketDetails?.summary || 'Summry of the ticket'" readonly>
+            </div>
+
+            <div class="form-group status-group">
+                <label for="analysis-status">Analysis Status</label>
+                <input type="text" id="analysis-status" class="form-input read-only-box" [value]="ticketDetails?.analysisStatus || 'Rejected'" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="jira-id">JIRA ID</label>
+                <input type="text" id="jira-id" class="form-input read-only-box" [value]="ticketDetails?.jiraid || 'AA-002'" readonly>
+            </div>
+
+            <div class="form-group description-group">
+                <label for="description">Description</label>
+                <textarea id="description" class="form-textarea" rows="4" readonly>{{ticketDetails?.description || 'Sample'}}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="logs">Logs</label>
+                <input type="text" id="logs" class="form-input read-only-box" [value]="ticketDetails?.logs || 'ABC.zip'" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="other-fields">Other Fields</label>
+                <input type="text" id="other-fields" class="form-input read-only-box" [value]="ticketDetails?.otherFields || 'ABCD'" readonly>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="ai-analysis-box">
+                <h4>AI Analysis</h4>
+                <p><strong>Fields Value:</strong> {{ticketDetails?.aiAnalysis?.fieldsValue || 'Correct'}}</p>
+                <p><strong>Description:</strong> {{ticketDetails?.aiAnalysis?.description || 'Incomplete'}}</p>
+                <p><strong>Logs:</strong> {{ticketDetails?.aiAnalysis?.logs || 'Does not match the timestamp of the issue'}}</p>
+            </div>
+
+            <div class="form-group reject-category-group">
+                <label for="reject-category">Reject Category</label>
+                <select id="reject-category" class="form-select" [value]="ticketDetails?.rejectCategory || 'Incorrect Logs'">
+                    <option value="Incorrect Logs">Incorrect Logs</option>
+                    <option value="Other">Other</option>
+                    </select>
+            </div>
+        </div>
+    </div>
+</div>

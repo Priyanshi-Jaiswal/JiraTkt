@@ -1,0 +1,177 @@
+<div *ngIf="isShowSideNav">
+    <ul>
+
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/tickets' }">
+            <div class="label" (click)="tickets()">
+                 <mat-icon class="icons">chat_bubble_outline</mat-icon> Jira Dashboard
+             </div>
+             <mat-icon class="expand-icon" (click)="isShowWorkSpaceSubMenu = !isShowWorkSpaceSubMenu">{{
+                 isShowWorkSpaceSubMenu ?
+                 'expand_less' : 'expand_more' }}</mat-icon>
+         </li>
+         <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/ticketAnalysis' }" *ngIf="isShowWorkSpaceSubMenu">
+             <div class="label" (click)="ticketAnalysis()">
+                 <mat-icon class="icons">search</mat-icon> Screen Jira
+             </div>
+         </li>
+         <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/traceAnalysis'}" *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="traceAnalysis()">
+                <mat-icon class="icons">file_copy</mat-icon> Analyze Traces
+            </div>
+        </li>
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/checkDuplicate' }" *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="check()">
+                <mat-icon class="icons">control_point_duplicate</mat-icon> Check Duplicates
+            </div>
+        </li>
+
+        <!-- <li class="user" [ngClass]="{ 'active': selectedMenu === '/tickets' }">
+            <div class="label" (click)="tickets()">
+                <mat-icon class="icons"> chat_bubble_outline</mat-icon> Jira Tickets
+            </div>
+        </li> -->
+
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/report' }">
+            <div class="label" (click)="report()">
+                <mat-icon class="icons"> insert_chart_outlined </mat-icon> Reports
+            </div>
+        </li>
+
+        <!-- <li class="user" [ngClass]="{ 'active': selectedMenu === '/jira' }">
+            <div class="label" (click)="jira()">
+                <mat-icon class="icons">settings</mat-icon> Settings
+            </div>
+        </li> -->
+
+       
+
+        <!--
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/askMe' }">
+            <div class="label" (click)="askMe()">
+                <mat-icon class="icons"> chat_bubble_outline</mat-icon> Ask Me
+            </div>
+        </li>
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/workSpace' }">
+           <div class="label" (click)="myWorkSpace()">
+                <mat-icon class="icons">home</mat-icon> My Workspace
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowWorkSpaceSubMenu = !isShowWorkSpaceSubMenu">{{
+                isShowWorkSpaceSubMenu ?
+                'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/projects' }" *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="projects()">
+                <mat-icon class="icons">folder_open</mat-icon> Projects
+            </div>
+        </li>
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/userStory' }" *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="userStory()">
+                <mat-icon class="icons">text_format</mat-icon> User Story
+            </div>
+        </li>
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/testCaseManagement'}"
+            *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="testCaseManagement()">
+                <mat-icon class="icons">view_headline</mat-icon> Test Cases
+            </div>
+        </li>
+
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/report' }">
+            <div class="label" (click)="report()">
+                <mat-icon class="icons"> insert_chart_outlined </mat-icon> Report
+            </div>
+        </li>
+
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/insights' }">
+            <div class="label" (click)="insights()">
+                <mat-icon class="icons"> pageview </mat-icon> Insights
+            </div>
+        </li>
+    -->
+        
+        <!-- <li class="user" [ngClass]="{ 'active': selectedMenu === 'settings' }">
+            <div class="label" (click)="settings()">
+                <mat-icon class="icons">settings</mat-icon> Settings
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowSettingSubMenu = !isShowSettingSubMenu">{{ isShowSettingSubMenu
+                ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/testbed' }" *ngIf="isShowSettingSubMenu">
+            <div class="label" (click)="testbed()">
+                <mat-icon class="icons"> developer_board </mat-icon> Testbed
+            </div>
+        </li>
+       
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/fileUpload' }" *ngIf="isShowSettingSubMenu">
+            <div class="label" (click)="document()">
+                <mat-icon class="icons"> insert_drive_file</mat-icon> Documents
+            </div>
+        </li>
+        <li class="user subMenu" [ngClass]="{ 'active': selectedMenu === '/jira' }" *ngIf="isShowSettingSubMenu">
+            <div class="label" (click)="jira()">
+                <mat-icon class="icons">build</mat-icon> JIRA
+            </div>
+        </li> -->
+    </ul>
+</div>
+<div *ngIf="!isShowSideNav">
+    <ul>
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/askMe' }">
+            <div class="label" (click)="askMe()">
+                <mat-icon class="icons" matTooltip="AskMe">chat_bubble_outline</mat-icon>
+            </div>
+        </li>
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/workSpace' }">
+            <div class="label" (click)="myWorkSpace()">
+                <mat-icon class="icons" matTooltip="My Workspace">home</mat-icon>
+            </div>
+            <mat-icon class="expand-icon-sm" (click)="isShowWorkSpaceSubMenu = !isShowWorkSpaceSubMenu">{{
+                isShowWorkSpaceSubMenu ?
+                'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <li class="user subMenu-sm" [ngClass]="{ 'active': selectedMenu === '/projects' }"
+            *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="projects()">
+                <mat-icon class="icons" matTooltip="Projects">folder_open</mat-icon>
+            </div>
+        </li>
+        <li class="user subMenu-sm" [ngClass]="{ 'active': selectedMenu === '/userStory' }"
+            *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="userStory()">
+                <mat-icon class="icons" matTooltip="User Story">text_format</mat-icon>
+            </div>
+        </li>
+        <li class="user subMenu-sm"
+            [ngClass]="{ 'active': selectedMenu === '/testCaseManagement' || selectedMenu === '/testCaseManagement?path=fromUserStory' }"
+            *ngIf="isShowWorkSpaceSubMenu">
+            <div class="label" (click)="testCaseManagement()">
+                <mat-icon class="icons" matTooltip="Test Cases">view_headline</mat-icon>
+            </div>
+        </li>
+        <li class="user" [ngClass]="{ 'active': selectedMenu === 'settings' }">
+            <div class="label" (click)="settings()">
+                <mat-icon class="icons" matTooltip="Settings">settings</mat-icon>
+            </div>
+            <mat-icon class="expand-icon-sm" (click)="isShowSettingSubMenu = !isShowSettingSubMenu">{{
+                isShowSettingSubMenu
+                ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <li class="user subMenu-sm" [ngClass]="{ 'active': selectedMenu === '/fileUpload' }"
+            *ngIf="isShowSettingSubMenu">
+            <div class="label" (click)="document()">
+                <mat-icon class="icons" matTooltip="Documents"> insert_drive_file</mat-icon>
+            </div>
+        </li>
+        <li class="user subMenu-sm" [ngClass]="{ 'active': selectedMenu === '/jira' }" *ngIf="isShowSettingSubMenu">
+            <div class="label" (click)="jira()">
+                <mat-icon class="icons" matTooltip="JIRA">build</mat-icon>
+            </div>
+        </li>
+        <li class="user" [ngClass]="{ 'active': selectedMenu === '/insights' }">
+            <div class="label" (click)="insights()">
+                <mat-icon class="icons"> pageview </mat-icon>
+            </div>
+        </li>
+    </ul>
+</div>
